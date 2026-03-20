@@ -2,8 +2,9 @@
 
 import React, { Suspense, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshDistortMaterial, PerspectiveCamera, Text } from "@react-three/drei";
+import { Float, MeshDistortMaterial, PerspectiveCamera } from "@react-three/drei";
 import * as THREE from "three";
+import { motion } from "framer-motion";
 
 function Monogram() {
   const meshRef = useRef<THREE.Mesh>(null!);
@@ -34,7 +35,7 @@ function Monogram() {
 export default function Hero() {
   return (
     <div className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-background">
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 opacity-40 md:opacity-100">
         <Canvas>
           <PerspectiveCamera makeDefault position={[0, 0, 5]} />
           <ambientLight intensity={0.5} />
@@ -53,30 +54,27 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
         >
-          <p className="font-sans uppercase tracking-[0.3em] text-white/40 mb-4 font-bold text-xs">
+          <p className="font-sans uppercase tracking-[0.4em] text-white/40 mb-4 font-bold text-[10px] md:text-xs">
             Established 2026 • Maharashtra, India
           </p>
-          <h1 className="text-7xl md:text-9xl font-serif text-white leading-tight mb-8">
+          <h1 className="text-6xl md:text-9xl font-serif text-white leading-tight mb-8 uppercase tracking-tighter">
             Vita <span className="text-brass italic">Bella</span>
           </h1>
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-            <a href="/apply" className="bg-white text-basalt px-10 py-4 rounded-full text-lg font-bold hover:bg-brass transition-all shadow-xl">
+            <a href="/apply" className="w-full md:w-auto bg-brass text-basalt px-10 py-5 rounded-full text-lg font-bold hover:bg-white transition-all shadow-2xl shadow-brass/20">
               Apply for Membership
             </a>
-            <button className="glass text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-white/10 transition-all">
-              Explore Amenities
-            </button>
+            <a href="#services" className="w-full md:w-auto glass text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-white/10 transition-all border border-white/10 uppercase tracking-widest text-xs">
+              Our Services
+            </a>
           </div>
         </motion.div>
       </div>
 
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-         <div className="w-1 h-12 rounded-full bg-gradient-to-b from-basalt to-transparent opacity-20" />
-         <span className="text-[10px] uppercase tracking-widest text-basalt/40 font-bold">Scroll to Experience</span>
+         <div className="w-1 h-12 rounded-full bg-gradient-to-b from-brass to-transparent opacity-40 animate-pulse" />
+         <span className="text-[10px] uppercase tracking-[0.3em] text-brass font-bold">Scroll Down</span>
       </div>
     </div>
   );
 }
-
-// Minimal framer motion mock since I'm writing multiple files
-import { motion } from "framer-motion";
